@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StatusBar, HomeIndicator } from '../components/StatusBar';
 import { TactileButton } from '../components/TactileButton';
 import { MascotIllustration } from '../components/MascotAvatar';
+import { TaskEditorScreen } from './TaskEditorScreen';
 import {
   AGE_GROUPS,
   EXTRA_OPTIONAL_TASKS,
@@ -124,7 +125,7 @@ export function OnboardingWizardScreen({
   initialConfig,
   soundEnabled,
   onBackToIntro,
-  onFinishToAvatar,
+  onSyncTasks,
   onFinishToHome,
 }) {
   const [step, setStep] = useState(1);
@@ -134,14 +135,53 @@ export function OnboardingWizardScreen({
   const [routineShift, setRoutineShift] = useState(initialConfig.routineShift || 'completa');
   const [reminderOpen, setReminderOpen] = useState(false);
   const [reminderTime, setReminderTime] = useState(initialConfig.reminderTime || REMINDER_TIMES[0]);
+  const [availableTasks, setAvailableTasks] = useState(
+    initialConfig.availableExtraTasks?.length
+      ? initialConfig.availableExtraTasks
+      : EXTRA_OPTIONAL_TASKS
+  );
   const [extraTasks, setExtraTasks] = useState(initialConfig.extraTasks || ['extra-hands']);
+  const [editorState, setEditorState] = useState(null);
 
   const progress = step === 1 ? 33 : step === 2 ? 66 : 95;
 
   const toggleExtraTask = (id) => {
     playClickSound(soundEnabled);
-    setExtraTasks((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setExtraTasks((prev) => {
+      const nextExtra = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      onSyncTasks?.({ availableExtraTasks: availableTasks, extraTasks: nextExtra });
+      return nextExtra;
+    });
   };
+
+  const handleSaveTaskFromEditor = (savedTask) => {
+    let nextAvailable;
+    let nextExtra = extraTasks;
+
+    if (editorState?.mode === 'edit') {
+      nextAvailable = availableTasks.map((item) => (item.id === savedTask.id ? savedTask : item));
+    } else {
+      nextAvailable = [...availableTasks, savedTask];
+      nextExtra = extraTasks.includes(savedTask.id) ? extraTasks : [...extraTasks, savedTask.id];
+    }
+
+    setAvailableTasks(nextAvailable);
+    setExtraTasks(nextExtra);
+    onSyncTasks?.({ availableExtraTasks: nextAvailable, extraTasks: nextExtra });
+    setEditorState(null);
+  };
+
+  if (editorState) {
+    return (
+      <TaskEditorScreen
+        mode={editorState.mode}
+        initialTask={editorState.task}
+        soundEnabled={soundEnabled}
+        onCancel={() => setEditorState(null)}
+        onSave={handleSaveTaskFromEditor}
+      />
+    );
+  }
 
   const payload = {
     childName: childName.trim() || 'Lucas',
@@ -149,6 +189,7 @@ export function OnboardingWizardScreen({
     autoSpeak,
     routineShift,
     reminderTime,
+    availableExtraTasks: availableTasks,
     extraTasks,
   };
 
@@ -292,23 +333,62 @@ export function OnboardingWizardScreen({
             </h1>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {EXTRA_OPTIONAL_TASKS.map((item) => {
+              {availableTasks.map((item) => {
                 const selected = extraTasks.includes(item.id);
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`option-card ${selected ? 'is-selected' : ''}`}
-                    onClick={() => toggleExtraTask(item.id)}
-                  >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <span style={{ fontSize: 26 }} aria-hidden="true">{item.emoji}</span>
-                      <span style={{ fontSize: 18, fontWeight: 900 }}>{item.title}</span>
-                    </span>
-                    <span style={{ fontSize: 20, fontWeight: 900, color: selected ? '#1899D6' : '#999' }}>
-                      {selected ? '✓' : '+'}
-                    </span>
-                  </button>
+                  <div key={item.id} className="task-extra-row">
+                    <button
+                      type="button"
+                      className={`option-card ${selected ? 'is-selected' : ''}`}
+                      onClick={() => toggleExtraTask(item.id)}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                        {item.customImageUrl ? (
+                          <img src={item.customImageUrl} alt="" className="task-extra-thumb" />
+                        ) : (
+                          <span style={{ fontSize: 26, flexShrink: 0 }} aria-hidden="true">
+                            {item.emoji || '⭐'}
+                          </span>
+                        )}
+                        <span
+                          style={{
+                            fontSize: 18,
+                            fontWeight: 900,
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {item.title}
+                        </span>
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 20,
+                          fontWeight: 900,
+                          color: selected ? '#1899D6' : '#999',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {selected ? '✓' : '+'}
+                      </span>
+                    </button>
+
+                    {selected && (
+                      <button
+                        type="button"
+                        className="task-edit-pencil-btn"
+                        aria-label={`Editar ${item.title}`}
+                        title={`Editar ${item.title}`}
+                        onClick={() => {
+                          playClickSound(soundEnabled);
+                          setEditorState({ mode: 'edit', task: item });
+                        }}
+                      >
+                        ✏️
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -348,10 +428,10 @@ export function OnboardingWizardScreen({
             variant="blue-white"
             onClick={() => {
               playClickSound(soundEnabled);
-              onFinishToAvatar(payload);
+              setEditorState({ mode: 'create', task: null });
             }}
           >
-            CRIAR AVATAR
+            CRIAR TAREFA
           </TactileButton>
           <TactileButton
             variant="green-white"

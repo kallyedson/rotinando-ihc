@@ -142,6 +142,32 @@ export const EXTRA_OPTIONAL_TASKS = [
   { id: 'extra-reading', title: 'Ler um livro', emoji: '📖' },
 ];
 
+export const TASK_PRESET_SUGGESTIONS = [
+  { id: 'preset-bath', title: 'Banhar', emoji: '🚿' },
+  { id: 'preset-teeth', title: 'Escovar dentes', emoji: '🪥' },
+  { id: 'preset-clothes', title: 'Colocar roupa', emoji: '👕' },
+  { id: 'preset-sleep', title: 'Dormir', emoji: '🌙' },
+  { id: 'preset-hands', title: 'Lavar as mãos', emoji: '🧼' },
+  { id: 'preset-toys', title: 'Guardar brinquedos', emoji: '🧸' },
+  { id: 'preset-water', title: 'Beber água', emoji: '💧' },
+  { id: 'preset-reading', title: 'Ler um livro', emoji: '📖' },
+];
+
+export const TASK_ICON_CHOICES = [
+  { emoji: '🧼', label: 'Mãos limpas' },
+  { emoji: '🪥', label: 'Escovar dentes' },
+  { emoji: '🚿', label: 'Banho' },
+  { emoji: '👕', label: 'Roupa' },
+  { emoji: '🛏️', label: 'Dormir / Cama' },
+  { emoji: '🍽️', label: 'Refeição' },
+  { emoji: '💧', label: 'Água' },
+  { emoji: '📖', label: 'Leitura' },
+  { emoji: '🧸', label: 'Brinquedos' },
+  { emoji: '🎒', label: 'Mochila' },
+  { emoji: '⚽', label: 'Brincar' },
+  { emoji: '🎨', label: 'Desenho' },
+];
+
 export const AGE_GROUPS = [
   { id: '3-5', label: '3 a 5 anos', badge: '🌱' },
   { id: '6-8', label: '6 a 8 anos', badge: '🚀' },
