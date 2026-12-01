@@ -49,7 +49,7 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
           </h1>
         </div>
 
-        <MascotIllustration mood="original" />
+        <MascotIllustration mood="original" width={270} height={255} />
 
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <TactileButton
@@ -90,17 +90,17 @@ export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
         </button>
       </div>
 
-      <main className="mascot-stage">
+      <main className="mascot-stage mascot-stage--intro">
         <h1 className="visually-hidden">Introdução às configurações iniciais</h1>
-        <div className="mascot-bubble">
+        <div className="mascot-bubble mascot-bubble--pointer">
           <p>
             Apenas <strong>algumas perguntas rápidas</strong> antes de começarmos a sua primeira rotina!
           </p>
         </div>
-        <MascotIllustration mood="original" />
+        <MascotIllustration mood="original" className="" width={285} height={285} />
       </main>
 
-      <div className="screen-footer-actions">
+      <div className="screen-footer-actions" style={{ paddingTop: 0 }}>
         <TactileButton
           variant="green"
           onClick={() => {

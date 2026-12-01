@@ -995,6 +995,12 @@ body {
   gap: 14px;
 }
 
+.mascot-stage--intro {
+  justify-content: flex-end;
+  padding: 12px 24px 0;
+  gap: 18px;
+}
+
 .mascot-bubble {
   position: relative;
   width: 100%;
@@ -1007,12 +1013,44 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
 }
 
+.mascot-bubble--pointer {
+  border-radius: 18px;
+  padding: 20px 22px;
+  text-align: left;
+  border-width: 2px;
+  border-color: #e3e3e3;
+}
+
+.mascot-bubble--pointer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 16px;
+  height: 16px;
+  background: var(--bg-card);
+  border-right: 2px solid #e3e3e3;
+  border-bottom: 2px solid #e3e3e3;
+}
+
 .mascot-bubble p {
   margin: 0;
   font-size: 22px;
   line-height: 1.32;
   font-weight: 800;
   color: #000000;
+}
+
+.mascot-bubble--pointer p {
+  font-size: 20px;
+  line-height: 1.38;
+  font-weight: 600;
+  color: #4a2b18;
+}
+
+.mascot-bubble--pointer strong {
+  font-weight: 900;
 }
 
 .mascot-bubble-sub {
