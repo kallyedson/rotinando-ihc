@@ -2,7 +2,6 @@ import React from 'react';
 
 /**
  * Desktop IHC Prototype Navigator beside the 393x851 phone shell.
- * Lets evaluators inspect and jump directly to every existing & newly generated screen.
  */
 export function FlowNavigator({
   currentScreen,
@@ -30,7 +29,7 @@ export function FlowNavigator({
             rotinando
           </span>
           <div style={{ fontSize: 12, fontWeight: 700, color: '#666' }}>
-            Protótipo Navegável • Padrão Figma
+            Protótipo Navegável • IHC
           </div>
         </div>
         <button
@@ -43,7 +42,6 @@ export function FlowNavigator({
         </button>
       </div>
 
-      {/* Live Status Summary */}
       <div
         style={{
           display: 'grid',
@@ -62,7 +60,7 @@ export function FlowNavigator({
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 900, color: '#FF9600' }}>🔥 {state.streak}</div>
-          <div style={{ fontSize: 10, fontWeight: 800, color: '#777' }}>SEQUÊNCIA</div>
+          <div style={{ fontSize: 10, fontWeight: 800, color: '#777' }}>DIAS</div>
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 900, color: '#58CC02' }}>
@@ -72,7 +70,6 @@ export function FlowNavigator({
         </div>
       </div>
 
-      {/* Group 1: Configurações Iniciais */}
       <div className="ihc-nav-group">
         <p className="ihc-nav-group-title">1. Configurações Iniciais</p>
         <div className="ihc-jump-grid">
@@ -107,9 +104,8 @@ export function FlowNavigator({
         </div>
       </div>
 
-      {/* Group 2: Missão Diária (Padrão Principal) */}
       <div className="ihc-nav-group">
-        <p className="ihc-nav-group-title">2. Missão Diária (Telas Prontas)</p>
+        <p className="ihc-nav-group-title">2. Missão Diária</p>
         <div className="ihc-jump-grid">
           <button
             type="button"
@@ -156,7 +152,6 @@ export function FlowNavigator({
         </div>
       </div>
 
-      {/* Group 3: Fluxo de Feedback da Tarefa */}
       <div className="ihc-nav-group">
         <p className="ihc-nav-group-title">3. Feedbacks da Tarefa</p>
         <div className="ihc-jump-grid">
@@ -191,9 +186,8 @@ export function FlowNavigator({
         </div>
       </div>
 
-      {/* Group 4: Novas Telas Geradas no Padrão */}
       <div className="ihc-nav-group">
-        <p className="ihc-nav-group-title">4. Abas & Telas Geradas</p>
+        <p className="ihc-nav-group-title">4. Abas do Aplicativo</p>
         <div className="ihc-jump-grid">
           <button
             type="button"
@@ -215,13 +209,6 @@ export function FlowNavigator({
             onClick={() => onJumpScreen('profile')}
           >
             Perfil da Criança
-          </button>
-          <button
-            type="button"
-            className={`ihc-jump-btn ${isRoute('quick-practice') ? 'is-active' : ''}`}
-            onClick={() => onJumpScreen('quick-practice')}
-          >
-            Quiz dos Hábitos
           </button>
         </div>
       </div>

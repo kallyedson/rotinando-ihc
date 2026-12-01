@@ -6,8 +6,8 @@ import { ModalDialog } from '../components/ModalDialog';
 import { AvatarRenderer } from '../components/MascotAvatar';
 
 /**
- * Main home screen ("Início" & "Início - Retorno 1..4") featuring the Duolingo-inspired
- * winding routine path, Unit 1 & Unit 2 banners, chest rewards, and interactive guide.
+ * Main home screen ("Início" & "Início - Retorno") featuring the Duolingo-inspired
+ * winding routine path with concise, child-friendly labels and zero quiz clutter.
  */
 export function HomePathScreen({
   state,
@@ -15,7 +15,6 @@ export function HomePathScreen({
   onStartNode,
   onOpenChest,
   onOpenTab,
-  onOpenQuickPractice,
   unreadFeedCount,
   claimableQuestsCount,
 }) {
@@ -25,11 +24,10 @@ export function HomePathScreen({
   const isNodeCompleted = (id) => state.completedIds.includes(id);
   const isNodeTriedToday = (id) => state.attemptedIds.includes(id);
 
-  // Determine the first uncompleted/unattempted active task across units
   const allOrderedNodes = units.flatMap((u) => u.nodes);
-  const firstActiveNode =
-    allOrderedNodes.find((n) => n.type !== 'chest' && !isNodeTriedToday(n.id)) ||
-    allOrderedNodes.find((n) => n.type === 'story');
+  const firstActiveNode = allOrderedNodes.find(
+    (n) => n.type === 'task' && !isNodeTriedToday(n.id)
+  );
 
   const isUnit1Done = units[0].nodes
     .filter((n) => n.type === 'task')
@@ -52,7 +50,6 @@ export function HomePathScreen({
     <>
       <StatusBar time="3:52" battery={57} />
 
-      {/* Top Stats Row (unified from Figma 3:4 + ICONES) */}
       <div className="course-stats">
         <button
           type="button"
@@ -60,7 +57,7 @@ export function HomePathScreen({
           onClick={() => onOpenTab('profile')}
           aria-label={`Perfil de ${state.childName}`}
         >
-          <AvatarRenderer config={state.avatar} size={30} showBackground />
+          <AvatarRenderer config={state.avatar} size={34} showBackground />
           <span>{state.childName}</span>
         </button>
 
@@ -79,9 +76,9 @@ export function HomePathScreen({
             type="button"
             className="stat-chip stat-chip--coins"
             onClick={() => onOpenTab('quests')}
-            aria-label={`${state.coins} moedas acumuladas`}
+            aria-label={`${state.coins} moedas`}
           >
-            <img src="./assets/figma/coin.png" alt="" width={24} height={24} />
+            <img src="./assets/figma/coin.png" alt="" width={26} height={26} />
             <span>{state.coins}</span>
           </button>
         </div>
@@ -97,11 +94,10 @@ export function HomePathScreen({
             <section key={unit.id} aria-label={unit.code} style={{ marginBottom: 14 }}>
               {unitIndex > 0 && (
                 <div className="unit-divider">
-                  <span>{isUnitLocked ? 'Próxima Missão (Desbloqueia ao concluir a 1)' : 'Missão Desbloqueada!'}</span>
+                  <span>{isUnitLocked ? 'Próxima missão' : 'Desbloqueada!'}</span>
                 </div>
               )}
 
-              {/* Unit Banner */}
               <div className="unit-banner-wrap">
                 <div className={`unit-banner unit-banner--${unit.theme}`}>
                   <div className="unit-banner-main">
@@ -112,14 +108,13 @@ export function HomePathScreen({
                     type="button"
                     className="unit-banner-guide-btn"
                     onClick={() => setGuideUnit(unit)}
-                    aria-label={`Abrir guia da ${unit.code}`}
+                    aria-label={`Ver lista da ${unit.code}`}
                   >
-                    <img src="./assets/figma/unit-guide.svg" alt="" width={24} height={25} />
+                    <img src="./assets/figma/unit-guide.svg" alt="" width={26} height={27} />
                   </button>
                 </div>
               </div>
 
-              {/* Winding Path */}
               <div className="lesson-path">
                 {unit.nodes.map((node, idx) => {
                   if (node.type === 'chest') {
@@ -138,26 +133,26 @@ export function HomePathScreen({
                           onClick={() => handleChestClick(node)}
                           aria-label={
                             claimed
-                              ? `${node.title} já resgatado`
+                              ? `${node.title} aberto`
                               : unlocked
-                              ? `Abrir ${node.title} para ganhar ${node.coins} moedas`
-                              : `${node.title} bloqueado`
+                              ? `Abrir ${node.title} (+${node.coins} moedas)`
+                              : `${node.title} trancado`
                           }
                         >
                           {unlocked ? (
                             <img
                               src="./assets/figma/nav-quests.svg"
                               alt=""
-                              width={62}
-                              height={58}
+                              width={64}
+                              height={60}
                               style={{ opacity: claimed ? 0.55 : 1 }}
                             />
                           ) : (
                             <img
                               src="./assets/figma/chest-locked.png"
                               alt=""
-                              width={76}
-                              height={63}
+                              width={78}
+                              height={65}
                             />
                           )}
                           <span
@@ -166,10 +161,10 @@ export function HomePathScreen({
                             }`}
                           >
                             {claimed
-                              ? 'Baú aberto ✓'
+                              ? 'Aberto ✓'
                               : unlocked
-                              ? `Abrir +${node.coins} 🪙`
-                              : 'Baú trancado'}
+                              ? `+${node.coins} 🪙`
+                              : 'Baú'}
                           </span>
                         </button>
                       </div>
@@ -204,7 +199,7 @@ export function HomePathScreen({
                     : isActive
                     ? state.completedIds.length === 0 && !state.inProgressNodeId
                       ? 'INICIAR'
-                      : 'PRÓXIMA'
+                      : 'JOGAR'
                     : null;
 
                   return (
@@ -236,15 +231,11 @@ export function HomePathScreen({
                           disabled={!isUnlocked}
                           onClick={() => onStartNode(node, unit)}
                           aria-label={`${node.title} — ${
-                            done ? 'concluída' : isUnlocked ? 'disponível para iniciar' : 'bloqueada'
+                            done ? 'concluída' : isUnlocked ? 'disponível' : 'bloqueada'
                           }`}
                         >
                           <span className="path-circle-face">
-                            {node.type === 'story' ? (
-                              <span style={{ fontSize: 26 }} aria-hidden="true">
-                                📖
-                              </span>
-                            ) : done ? (
+                            {done ? (
                               <img
                                 src="./assets/figma/check-white.svg"
                                 alt=""
@@ -270,7 +261,7 @@ export function HomePathScreen({
                         }`}
                       >
                         {node.shortLabel}
-                        {done ? ' ✓' : tried && !done ? ' (amanhã)' : ''}
+                        {done ? ' ✓' : tried && !done ? ' 🌙' : ''}
                       </span>
                     </div>
                   );
@@ -279,26 +270,6 @@ export function HomePathScreen({
             </section>
           );
         })}
-
-        {/* Quick Practice Card at bottom of path */}
-        <div style={{ padding: '0 17px 26px' }}>
-          <div className="quest-card" style={{ background: '#F7FBFF', borderColor: '#BCE6FF' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 32 }} aria-hidden="true">🎯</span>
-              <div>
-                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>
-                  Quiz Rápido dos Hábitos
-                </h3>
-                <p style={{ margin: '2px 0 0', fontSize: 13, color: '#5F6C7B', fontWeight: 700 }}>
-                  Revise o que aprendeu e ganhe +5 moedas extras!
-                </p>
-              </div>
-            </div>
-            <TactileButton variant="blue-white" onClick={onOpenQuickPractice}>
-              Praticar Agora
-            </TactileButton>
-          </div>
-        </div>
       </main>
 
       <BottomNav
@@ -309,55 +280,44 @@ export function HomePathScreen({
       />
       <HomeIndicator />
 
-      {/* Native <dialog> — Unit Guide (from clicking book icon on Unit Banner) */}
       <ModalDialog
         open={Boolean(guideUnit)}
         onClose={() => setGuideUnit(null)}
         titleId="unit-guide-dialog-title"
-        title={guideUnit ? `Guia · ${guideUnit.code}` : 'Guia'}
+        title={guideUnit ? guideUnit.code : 'Missão'}
       >
         {guideUnit && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#555' }}>
-              {guideUnit.description}
-            </p>
-            <ul style={{ margin: 0, paddingInlineStart: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <ul style={{ margin: 0, paddingInlineStart: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {guideUnit.nodes
                 .filter((n) => n.type === 'task')
                 .map((task) => (
-                  <li key={task.id} style={{ fontSize: 14, fontWeight: 700 }}>
-                    <strong>{task.title}</strong> ({task.shift} • +{task.coins} moedas)
+                  <li key={task.id} style={{ fontSize: 17, fontWeight: 800 }}>
+                    {task.shortLabel} (+{task.coins} 🪙)
                   </li>
                 ))}
             </ul>
-            <p style={{ margin: 0, fontSize: 13, color: '#777', fontWeight: 600 }}>
-              Como funciona: a criança ouve a tarefa, realiza na vida real fora do celular e confirma quando terminar!
-            </p>
             <TactileButton variant="red-white" onClick={() => setGuideUnit(null)}>
-              Entendi!
+              ENTENDI!
             </TactileButton>
           </div>
         )}
       </ModalDialog>
 
-      {/* Native <dialog> — Chest Reward */}
       <ModalDialog
         open={Boolean(openedChestReward)}
         onClose={() => setOpenedChestReward(null)}
         titleId="chest-dialog-title"
-        title="Baú Desbloqueado!"
+        title="Baú Aberto!"
       >
         {openedChestReward && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
-            <img src="./assets/figma/nav-quests.svg" alt="" width={74} height={74} />
-            <p style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#A87900' }}>
-              Você ganhou +{openedChestReward.coins} moedas!
-            </p>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#666' }}>
-              Parabéns por manter sua rotina em dia! Continue assim para desbloquear novas medalhas.
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+            <img src="./assets/figma/nav-quests.svg" alt="" width={80} height={80} />
+            <p style={{ margin: 0, fontSize: 22, fontWeight: 900, color: '#A87900' }}>
+              +{openedChestReward.coins} moedas!
             </p>
             <TactileButton variant="gold" onClick={() => setOpenedChestReward(null)}>
-              Pegar Moedas
+              PEGAR MOEDAS
             </TactileButton>
           </div>
         )}

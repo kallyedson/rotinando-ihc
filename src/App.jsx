@@ -2,14 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_AVATAR,
   INITIAL_UNITS,
-  QUICK_PRACTICE_CARDS,
   REMINDER_TIMES,
 } from './data/gameData';
 import { WelcomeScreen, OnboardingIntroScreen, OnboardingWizardScreen } from './screens/OnboardingScreens';
 import { HomePathScreen } from './screens/HomePathScreen';
 import {
   RewardScreen,
-  StoryQuizScreen,
   TaskAwaySimScreen,
   TaskConfirmScreen,
   TaskIncompleteScreen,
@@ -23,7 +21,7 @@ import { ProfileScreen } from './screens/ProfileScreen';
 import { FlowNavigator } from './components/FlowNavigator';
 import { stopSpeech } from './utils/audio';
 
-const STORAGE_KEY = 'rotinando_state_v1';
+const STORAGE_KEY = 'rotinando_state_v2';
 
 const DEFAULT_STATE = {
   childName: 'Lucas',
@@ -50,16 +48,7 @@ const DEFAULT_STATE = {
       icon: '🎉',
       bg: '#FFE5E6',
       title: 'Missão Diária 1 pronta!',
-      detail: 'Escove os dentes, tome banho, alimente-se bem e descanse na hora certa.',
-      timeLabel: 'Hoje • Agora',
-    },
-    {
-      id: 'feed-tip',
-      icon: '🔊',
-      bg: '#DDF4FF',
-      title: 'Dica de acessibilidade infantil',
-      detail: 'Toque no botão azul com alto-falante para ouvir cada tarefa em voz alta.',
-      timeLabel: 'Hoje • Rotinando',
+      detail: 'Toque no botão INICIAR.',
     },
   ],
 };
@@ -79,17 +68,15 @@ const SCREEN_TITLES = {
   welcome: 'Boas-vindas | Rotinando',
   'onboarding-intro': 'Preparação | Rotinando',
   'onboarding-wizard': 'Configurações Iniciais | Rotinando',
-  home: 'Início — Trilha de Rotina | Rotinando',
-  'task-prompt': 'Tarefa da Rotina | Rotinando',
-  'task-leave': 'Realizar Tarefa | Rotinando',
+  home: 'Início — Trilha | Rotinando',
+  'task-prompt': 'Tarefa | Rotinando',
+  'task-leave': 'Fazer Tarefa | Rotinando',
   'task-away': 'Modo Vida Real | Rotinando',
   'task-confirm': 'Confirmar Tarefa | Rotinando',
   'task-incomplete': 'Incentivo | Rotinando',
-  reward: 'Recompensa! | Rotinando',
-  story: 'História & Quiz | Rotinando',
-  'quick-practice': 'Quiz dos Hábitos | Rotinando',
+  reward: 'Parabéns! | Rotinando',
   quests: 'Missões & Medalhas | Rotinando',
-  feed: 'Avisos & Sequência | Rotinando',
+  feed: 'Avisos | Rotinando',
   profile: 'Perfil | Rotinando',
   avatar: 'Criar Avatar | Rotinando',
 };
@@ -102,7 +89,7 @@ export function App() {
   const [rewardInfo, setRewardInfo] = useState({
     coins: 14,
     accuracy: 100,
-    subtitle: 'Você completou todas as tarefas!',
+    subtitle: 'Missão concluída!',
   });
 
   useEffect(() => {
@@ -129,8 +116,8 @@ export function App() {
   const claimableQuestsCount = dailyTasksDone >= 4 && !state.dailyQuestClaimed ? 1 : 0;
 
   const pushFeedItem = (prev, item) => [
-    { id: `feed-${Date.now()}-${Math.random()}`, timeLabel: 'Agora mesmo', ...item },
-    ...prev.feedItems.slice(0, 14),
+    { id: `feed-${Date.now()}-${Math.random()}`, ...item },
+    ...prev.feedItems.slice(0, 10),
   ];
 
   const handleOpenTab = (tabId) => {
@@ -140,10 +127,6 @@ export function App() {
 
   const handleStartNode = (node) => {
     setActiveNodeId(node.id);
-    if (node.type === 'story') {
-      setScreen('story');
-      return;
-    }
     if (state.inProgressNodeId === node.id) {
       setScreen('task-confirm');
     } else {
@@ -162,8 +145,8 @@ export function App() {
         feedItems: pushFeedItem(prev, {
           icon: '🧰',
           bg: '#FFF6D1',
-          title: `${chestNode.title} aberto!`,
-          detail: `Você ganhou +${chestNode.coins} moedas surpresa na trilha.`,
+          title: `${chestNode.title}`,
+          detail: `+${chestNode.coins} moedas!`,
         }),
       };
     });
@@ -207,12 +190,10 @@ export function App() {
         feedItems: pushFeedItem(prev, {
           icon: didComplete ? '✅' : '🌱',
           bg: didComplete ? '#E6F9D6' : '#FFE5E6',
-          title: didComplete
-            ? `Tarefa concluída: ${activeNode.shortLabel}`
-            : `Tentativa registrada: ${activeNode.shortLabel}`,
+          title: didComplete ? `${activeNode.shortLabel} ✓` : `${activeNode.shortLabel}`,
           detail: didComplete
-            ? `Parabéns! +${coinDelta > 0 ? coinDelta : activeNode.coins} moedas adicionadas.`
-            : 'Você foi muito bem! Tente novamente amanhã.',
+            ? `+${coinDelta > 0 ? coinDelta : activeNode.coins} moedas!`
+            : 'Tente amanhã!',
         }),
       };
     });
@@ -227,10 +208,7 @@ export function App() {
       setRewardInfo({
         coins: nextSessionCoins > 0 ? nextSessionCoins : 14,
         accuracy: Math.max(50, pct),
-        subtitle:
-          unit.id === 'unit-1'
-            ? 'Você completou todas as tarefas!'
-            : 'Você concluiu a Missão Diária 2!',
+        subtitle: unit.id === 'unit-1' ? 'Missão 1 concluída!' : 'Missão 2 concluída!',
       });
       setScreen('reward');
     } else {
@@ -296,7 +274,6 @@ export function App() {
               onStartNode={handleStartNode}
               onOpenChest={handleOpenChest}
               onOpenTab={handleOpenTab}
-              onOpenQuickPractice={() => setScreen('quick-practice')}
               unreadFeedCount={state.unreadFeedCount}
               claimableQuestsCount={claimableQuestsCount}
             />
@@ -361,69 +338,6 @@ export function App() {
             />
           )}
 
-          {screen === 'story' && activeNode.type === 'story' && (
-            <StoryQuizScreen
-              title={activeNode.title}
-              questions={activeNode.questions}
-              coinsReward={activeNode.coins}
-              soundEnabled={state.soundEnabled}
-              onClose={() => setScreen('home')}
-              onComplete={(coinsEarned) => {
-                setState((prev) => {
-                  const already = prev.completedIds.includes(activeNode.id);
-                  return {
-                    ...prev,
-                    coins: prev.coins + (already ? 0 : coinsEarned),
-                    completedIds: already ? prev.completedIds : [...prev.completedIds, activeNode.id],
-                    attemptedIds: prev.attemptedIds.includes(activeNode.id)
-                      ? prev.attemptedIds
-                      : [...prev.attemptedIds, activeNode.id],
-                    feedItems: pushFeedItem(prev, {
-                      icon: '📖',
-                      bg: '#E6F9D6',
-                      title: 'História dos Super-Hábitos!',
-                      detail: `Você respondeu tudo e garantiu +${coinsEarned} moedas.`,
-                    }),
-                  };
-                });
-                setRewardInfo({
-                  coins: coinsEarned,
-                  accuracy: 100,
-                  subtitle: 'Você concluiu a História dos Super-Hábitos!',
-                });
-                setScreen('reward');
-              }}
-            />
-          )}
-
-          {screen === 'quick-practice' && (
-            <StoryQuizScreen
-              title="Quiz Rápido dos Hábitos"
-              questions={QUICK_PRACTICE_CARDS}
-              coinsReward={5}
-              soundEnabled={state.soundEnabled}
-              onClose={() => setScreen('home')}
-              onComplete={(coinsEarned) => {
-                setState((prev) => ({
-                  ...prev,
-                  coins: prev.coins + coinsEarned,
-                  feedItems: pushFeedItem(prev, {
-                    icon: '🎯',
-                    bg: '#DDF4FF',
-                    title: 'Quiz dos Hábitos completo!',
-                    detail: `Você revisou a rotina e ganhou +${coinsEarned} moedas.`,
-                  }),
-                }));
-                setRewardInfo({
-                  coins: coinsEarned,
-                  accuracy: 100,
-                  subtitle: 'Você arrasou no Quiz dos Hábitos!',
-                });
-                setScreen('reward');
-              }}
-            />
-          )}
-
           {screen === 'quests' && (
             <QuestsScreen
               state={state}
@@ -437,8 +351,8 @@ export function App() {
                   feedItems: pushFeedItem(prev, {
                     icon: '🏆',
                     bg: '#FFF6D1',
-                    title: 'Missão Diária resgatada!',
-                    detail: 'Baú da missão concluída abriu +10 moedas.',
+                    title: 'Baú Diário!',
+                    detail: '+10 moedas!',
                   }),
                 }));
               }}
@@ -468,7 +382,6 @@ export function App() {
                 setScreen('avatar');
               }}
               onOpenOnboarding={() => setScreen('onboarding-intro')}
-              onOpenQuickPractice={() => setScreen('quick-practice')}
               onToggleSound={() => setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
               onToggleAutoSpeak={() => setState((prev) => ({ ...prev, autoSpeak: !prev.autoSpeak }))}
               onUpdateChildName={(childName) => setState((prev) => ({ ...prev, childName }))}
@@ -490,8 +403,8 @@ export function App() {
                   feedItems: pushFeedItem(prev, {
                     icon: '🎨',
                     bg: '#F3E8FF',
-                    title: 'Novo visual salvo!',
-                    detail: `${prev.childName} personalizou o avatar no estúdio.`,
+                    title: 'Novo visual!',
+                    detail: 'Avatar salvo.',
                   }),
                 }));
                 setScreen(avatarReturnScreen);
@@ -501,7 +414,6 @@ export function App() {
         </div>
       </div>
 
-      {/* Desktop IHC Navigation Sidebar */}
       <FlowNavigator
         currentScreen={screen}
         activeTaskId={activeNodeId}

@@ -5,10 +5,10 @@ import { TactileButton } from '../components/TactileButton';
 import { ModalDialog } from '../components/ModalDialog';
 import { AvatarRenderer } from '../components/MascotAvatar';
 
-const WEEK_DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const WEEK_DAYS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 
 /**
- * Notifications / Activity Feed screen adapted & translated from Figma 87:14 ("Feed — editável").
+ * Simplified child-friendly Feed / Streak screen with large typography.
  */
 export function FeedScreen({
   state,
@@ -37,37 +37,35 @@ export function FeedScreen({
           background: '#fff',
         }}
       >
-        <h1 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: 'var(--text-primary)' }}>
-          Avisos e Atividades
+        <h1 style={{ margin: 0, fontSize: 22, fontWeight: 900, color: 'var(--text-primary)' }}>
+          Avisos
         </h1>
       </div>
 
       <main className="screen-scroll">
         <div className="section-content">
-          {/* Celebrate with Family Banner (matches 87:17) */}
           <div className="feed-banner">
             <div className="feed-banner-top">
-              <h2>Comemore suas conquistas com a família!</h2>
-              <AvatarRenderer config={state.avatar} size={68} showBackground />
+              <h2 style={{ fontSize: 21 }}>Mostre para a família!</h2>
+              <AvatarRenderer config={state.avatar} size={72} showBackground />
             </div>
             <TactileButton variant="blue-white" onClick={() => setFamilyModalOpen(true)}>
-              COMPARTILHAR COM A FAMÍLIA
+              VER RESUMO
             </TactileButton>
           </div>
 
-          {/* Streak Card (matches 87:18) */}
           <div className="streak-card">
             <div className="streak-card-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ fontSize: 30 }} aria-hidden="true">🔥</span>
+                <span style={{ fontSize: 34 }} aria-hidden="true">🔥</span>
                 <div>
-                  <div style={{ fontSize: 18, fontWeight: 900 }}>
+                  <div style={{ fontSize: 21, fontWeight: 900 }}>
                     {state.streak > 0
                       ? `${state.streak} ${state.streak === 1 ? 'dia seguido!' : 'dias seguidos!'}`
-                      : 'Comece sua sequência hoje!'}
+                      : 'Comece hoje!'}
                   </div>
-                  <div style={{ fontSize: 13, fontWeight: 700, opacity: 0.95 }}>
-                    Rotina da semana
+                  <div style={{ fontSize: 15, fontWeight: 800, opacity: 0.95 }}>
+                    Sua semana
                   </div>
                 </div>
               </div>
@@ -76,7 +74,7 @@ export function FeedScreen({
                 {WEEK_DAYS.map((day, idx) => {
                   const done = idx < activeDayIndex || (idx === 0 && state.completedIds.length > 0);
                   return (
-                    <div key={day} className="streak-day-dot">
+                    <div key={`${day}-${idx}`} className="streak-day-dot" style={{ fontSize: 13 }}>
                       <div className={`streak-day-circle ${done ? 'is-done' : ''}`}>
                         {done ? '✓' : '·'}
                       </div>
@@ -88,36 +86,29 @@ export function FeedScreen({
             </div>
 
             <div className="streak-card-body">
-              <p style={{ margin: 0, fontSize: 15, fontWeight: 800, color: 'var(--text-primary)' }}>
-                {state.completedIds.length > 0
-                  ? `Incrível, ${state.childName}! Você já completou ${state.completedIds.length} conquistas na trilha.`
-                  : `Hora de começar a primeira missão do dia, ${state.childName}!`}
-              </p>
               <TactileButton variant="red-white" onClick={onGoToMission}>
-                IR PARA A MISSÃO DO DIA
+                FAZER TAREFA
               </TactileButton>
             </div>
           </div>
 
-          {/* Live Activity Feed List */}
           <div>
-            <h2 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>
-              Histórico recente
+            <h2 style={{ margin: '0 0 10px', fontSize: 20, fontWeight: 900 }}>
+              Últimas conquistas
             </h2>
             <div className="quest-card">
-              {state.feedItems.map((item) => (
+              {state.feedItems.slice(0, 4).map((item) => (
                 <div key={item.id} className="quest-row">
                   <div className="quest-icon-box" style={{ background: item.bg || '#F7F7F7' }}>
                     {item.icon}
                   </div>
                   <div className="quest-info">
                     <h3>{item.title}</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#666', fontWeight: 700 }}>
-                      {item.detail}
-                    </p>
-                    <span style={{ fontSize: 11, color: '#999', fontWeight: 800 }}>
-                      {item.timeLabel}
-                    </span>
+                    {item.detail && (
+                      <p style={{ margin: 0, fontSize: 15, color: '#666', fontWeight: 700 }}>
+                        {item.detail}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -138,20 +129,23 @@ export function FeedScreen({
         open={familyModalOpen}
         onClose={() => setFamilyModalOpen(false)}
         titleId="family-share-title"
-        title="Resumo para os Pais"
+        title={`Resumo • ${state.childName}`}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>
-            <strong>{state.childName}</strong> já acumulou <strong>{state.coins} moedas</strong> e completou{' '}
-            <strong>{state.completedIds.length}</strong> passos na rotina!
-          </p>
-          <div className="quest-card" style={{ background: '#F7FBFF', borderColor: '#BCE6FF', padding: 12 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#005A8D' }}>
-              💡 Sugestão de recompensa em casa: escolher a história de dormir ou um adesivo de estrela!
-            </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="badges-grid">
+            <div className="quest-card" style={{ padding: 14, alignItems: 'center', gap: 4 }}>
+              <img src="./assets/figma/coin.png" alt="" width={28} height={28} />
+              <strong style={{ fontSize: 22 }}>{state.coins}</strong>
+              <span style={{ fontSize: 14, fontWeight: 800 }}>Moedas</span>
+            </div>
+            <div className="quest-card" style={{ padding: 14, alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: 24 }} aria-hidden="true">✅</span>
+              <strong style={{ fontSize: 22 }}>{state.completedIds.length}</strong>
+              <span style={{ fontSize: 14, fontWeight: 800 }}>Feitas</span>
+            </div>
           </div>
           <TactileButton variant="blue-white" onClick={() => setFamilyModalOpen(false)}>
-            Fechar
+            FECHAR
           </TactileButton>
         </div>
       </ModalDialog>

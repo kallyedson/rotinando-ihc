@@ -7,7 +7,7 @@ import { BADGES_DATA } from '../data/gameData';
 import { playClickSound, playCoinSound } from '../utils/audio';
 
 /**
- * Quests & Badges screen adapted & translated from Figma 87:7 ("Quests — editável").
+ * Simplified Quests & Badges screen with large typography and minimal text.
  */
 export function QuestsScreen({
   state,
@@ -17,7 +17,7 @@ export function QuestsScreen({
   unreadFeedCount,
   claimableQuestsCount,
 }) {
-  const [subTab, setSubTab] = useState('quests'); // quests | badges
+  const [subTab, setSubTab] = useState('quests');
 
   const dailyTasksDone = ['u1-t1', 'u1-t2', 'u1-t3', 'u1-t4'].filter((id) =>
     state.completedIds.includes(id)
@@ -34,7 +34,6 @@ export function QuestsScreen({
     <>
       <StatusBar time="3:52" battery={57} />
 
-      {/* Accessible Underline Tablist */}
       <div className="underline-tablist" role="tablist" aria-label="Missões e medalhas">
         <button
           type="button"
@@ -67,23 +66,19 @@ export function QuestsScreen({
       <main className="screen-scroll">
         {subTab === 'quests' ? (
           <div className="section-content" role="tabpanel" aria-labelledby="tab-quests">
-            {/* Welcome Banner (matches 87:10) */}
             <div className="hero-welcome-card">
               <div>
-                <h1>Missões do Dia</h1>
-                <p>
-                  Complete tarefas da rotina para abrir baús e ganhar moedas extras!
-                </p>
+                <h1>Missões</h1>
+                <p>Ganhe baús e moedas!</p>
               </div>
               <MascotIllustration className="" width={96} height={90} alt="" />
             </div>
 
-            {/* Daily Quest (matches 87:11) */}
             <div>
               <div className="section-heading-row" style={{ marginBottom: 10 }}>
-                <h2>Missão Diária</h2>
+                <h2>Hoje</h2>
                 <span className="timer-badge">
-                  <span aria-hidden="true">⏱</span> 8 HORAS
+                  <span aria-hidden="true">⏱</span> 8h
                 </span>
               </div>
 
@@ -93,19 +88,19 @@ export function QuestsScreen({
                     ⚡
                   </div>
                   <div className="quest-info">
-                    <h3>Conclua {dailyGoal} tarefas da rotina</h3>
+                    <h3>Fazer {dailyGoal} tarefas</h3>
                     <div className="quest-bar">
                       <div className="quest-bar-fill" style={{ width: `${dailyPercent}%` }} />
                       <span className="quest-bar-label">
-                        {dailyTasksDone} de {dailyGoal}
+                        {dailyTasksDone}/{dailyGoal}
                       </span>
                     </div>
                   </div>
                   <img
                     src="./assets/figma/nav-quests.svg"
-                    alt="Baú de recompensa"
-                    width={36}
-                    height={36}
+                    alt="Baú"
+                    width={38}
+                    height={38}
                     style={{ opacity: state.dailyQuestClaimed ? 0.5 : 1 }}
                   />
                 </div>
@@ -118,40 +113,39 @@ export function QuestsScreen({
                       onClaimDailyQuest();
                     }}
                   >
-                    RESGATAR BAÚ (+10 MOEDAS)
+                    ABRIR BAÚ (+10 🪙)
                   </TactileButton>
                 ) : state.dailyQuestClaimed ? (
-                  <p style={{ margin: 0, fontSize: 14, fontWeight: 800, color: 'var(--green-value)' }}>
-                    ✓ Recompensa diária resgatada!
+                  <p style={{ margin: 0, fontSize: 16, fontWeight: 900, color: 'var(--green-value)' }}>
+                    ✓ Baú de hoje aberto!
                   </p>
                 ) : (
                   <TactileButton variant="blue-white" onClick={onGoToMission}>
-                    CONTINUAR MISSÃO
+                    IR PARA TRILHA
                   </TactileButton>
                 )}
               </div>
             </div>
 
-            {/* Coin & Upcoming Quests (matches 87:12) */}
             <div>
               <div className="section-heading-row" style={{ marginBottom: 10 }}>
-                <h2>Próximas Missões</h2>
+                <h2>Desafios</h2>
               </div>
 
               <div className="quest-card">
                 <div className="quest-row">
                   <div className="quest-icon-box" style={{ background: '#FFF6D1', borderColor: '#FFE066' }}>
-                    <img src="./assets/figma/coin.png" alt="" width={26} height={26} />
+                    <img src="./assets/figma/coin.png" alt="" width={28} height={28} />
                   </div>
                   <div className="quest-info">
-                    <h3>Junte {coinGoal} moedas</h3>
+                    <h3>Juntar {coinGoal} moedas</h3>
                     <div className="quest-bar">
                       <div
                         className="quest-bar-fill"
                         style={{ width: `${coinPercent}%`, background: '#58CC02' }}
                       />
                       <span className="quest-bar-label" style={{ color: '#1F4900' }}>
-                        {coinProgress} de {coinGoal}
+                        {coinProgress}/{coinGoal}
                       </span>
                     </div>
                   </div>
@@ -160,37 +154,19 @@ export function QuestsScreen({
                 <div className="quest-row">
                   <div className="quest-icon-box">🔒</div>
                   <div className="quest-info">
-                    <h3>Desbloqueia em 2 dias</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#888', fontWeight: 700 }}>
-                      Semana da Higiene Campeã
+                    <h3>Semana Campeã</h3>
+                    <p style={{ margin: 0, fontSize: 14, color: '#888', fontWeight: 800 }}>
+                      Em 2 dias
                     </p>
                   </div>
-                  <img src="./assets/figma/chest-locked.png" alt="" width={38} height={32} />
-                </div>
-
-                <div className="quest-row">
-                  <div className="quest-icon-box">🔒</div>
-                  <div className="quest-info">
-                    <h3>Desbloqueia em 4 dias</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#888', fontWeight: 700 }}>
-                      Super Guardião do Sono
-                    </p>
-                  </div>
-                  <img src="./assets/figma/chest-locked.png" alt="" width={38} height={32} />
+                  <img src="./assets/figma/chest-locked.png" alt="" width={40} height={34} />
                 </div>
               </div>
             </div>
           </div>
         ) : (
           <div className="section-content" role="tabpanel" aria-labelledby="tab-badges">
-            <div>
-              <h1 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 800 }}>
-                Suas Medalhas
-              </h1>
-              <p style={{ margin: 0, fontSize: 14, color: '#777', fontWeight: 700 }}>
-                Conquiste todas completando sua rotina todos os dias!
-              </p>
-            </div>
+            <h1 style={{ margin: 0, fontSize: 25, fontWeight: 900 }}>Medalhas</h1>
 
             <div className="badges-grid">
               {BADGES_DATA.map((badge) => {
@@ -203,25 +179,25 @@ export function QuestsScreen({
                     <div
                       className="badge-medal"
                       style={{
+                        width: 64,
+                        height: 64,
+                        fontSize: 32,
                         background: earned ? badge.color : '#E5E5E5',
                       }}
                     >
                       <span aria-hidden="true">{earned ? badge.emoji : '🔒'}</span>
                     </div>
-                    <h2 style={{ margin: 0, fontSize: 15, fontWeight: 800 }}>
+                    <h2 style={{ margin: 0, fontSize: 17, fontWeight: 900 }}>
                       {badge.title}
                     </h2>
-                    <p style={{ margin: 0, fontSize: 12, color: '#666', fontWeight: 700 }}>
-                      {badge.desc}
-                    </p>
                     <span
                       style={{
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: 900,
                         color: earned ? '#3F8100' : '#999',
                       }}
                     >
-                      {earned ? 'CONQUISTADA ✓' : 'BLOQUEADA'}
+                      {earned ? 'GANHA ✓' : 'BLOQUEADA'}
                     </span>
                   </article>
                 );
