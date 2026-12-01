@@ -1,10 +1,9 @@
 import React from 'react';
 
 /**
- * Top mobile status bar with optional centered "rotinando" brand mark,
- * matching Figma screens 3:3 and 6:3.
+ * Top mobile status bar with fixed 67% battery level and consistent green brand wordmark.
  */
-export function StatusBar({ showBrand = false, time = '3:52', battery = 64 }) {
+export function StatusBar({ showBrand = false, time = '3:52' }) {
   return (
     <header className="status-bar" aria-label="Barra de status do dispositivo">
       <div className="status-bar-left">
@@ -25,7 +24,7 @@ export function StatusBar({ showBrand = false, time = '3:52', battery = 64 }) {
         <img src="./assets/figma/status-signal.svg" alt="" width={19} height={14} />
         <img src="./assets/figma/status-wifi.svg" alt="" width={17} height={14} />
         <div className="battery-pill">
-          <span>{battery}</span>
+          <span>67</span>
         </div>
       </div>
     </header>

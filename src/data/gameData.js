@@ -4,7 +4,7 @@ export const INITIAL_UNITS = [
     code: 'MISSÃO DIÁRIA 1',
     title: 'Tarefas do dia',
     description: 'Complete as 4 tarefas e ganhe moedas!',
-    theme: 'red',
+    theme: 'green',
     nodes: [
       {
         id: 'u1-t1',

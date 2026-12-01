@@ -64,7 +64,7 @@ export function TaskPromptScreen({
 
   return (
     <>
-      <StatusBar showBrand time="3:26" battery={64} />
+      <StatusBar showBrand time="3:26" />
 
       <div className="exercise-header">
         <button
@@ -118,7 +118,7 @@ export function TaskPromptScreen({
 
       <div className="screen-footer-actions">
         <TactileButton
-          variant="red"
+          variant="green"
           onClick={() => {
             stopSpeech();
             playClickSound(soundEnabled);
@@ -167,9 +167,11 @@ export function TaskLeaveFeedbackScreen({ task, soundEnabled, onBack, onLeaveApp
     return () => stopSpeech();
   }, [task.id]);
 
+  const leaveProgress = Math.min(90, (task.progressPercent || 25) + 15);
+
   return (
     <>
-      <StatusBar showBrand time="3:26" battery={64} />
+      <StatusBar showBrand time="3:26" />
 
       <div className="feedback-top-bar">
         <button
@@ -183,6 +185,36 @@ export function TaskLeaveFeedbackScreen({ task, soundEnabled, onBack, onLeaveApp
         >
           <BackArrowIcon />
         </button>
+
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-valuenow={leaveProgress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Status da tarefa"
+        >
+          <div className="progress-fill" style={{ width: `${leaveProgress}%` }} />
+        </div>
+      </div>
+
+      <div className="task-status-banner" aria-label="Status da missão atual">
+        <div className="task-status-left">
+          <div className="task-status-thumb">
+            {task.image ? (
+              <img src={task.image} alt="" />
+            ) : (
+              <span style={{ fontSize: 22 }} aria-hidden="true">
+                {task.emoji || '⭐'}
+              </span>
+            )}
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <p className="task-status-name">{task.shortLabel}</p>
+            <p className="task-status-sub">+{task.coins} moedas 🪙</p>
+          </div>
+        </div>
+        <span className="task-status-pill">⏳ Fazendo</span>
       </div>
 
       <main className="mascot-stage">
@@ -190,12 +222,12 @@ export function TaskLeaveFeedbackScreen({ task, soundEnabled, onBack, onLeaveApp
         <div className="mascot-bubble">
           <p>Saia do aplicativo e retorne quando completar a tarefa!</p>
         </div>
-        <MascotIllustration />
+        <MascotIllustration mood="go" />
       </main>
 
       <div className="screen-footer-actions">
         <TactileButton
-          variant="red"
+          variant="green"
           onClick={() => {
             stopSpeech();
             playClickSound(soundEnabled);
@@ -226,7 +258,7 @@ export function TaskAwaySimScreen({ task, soundEnabled, onReturnToConfirm, onRet
 
   return (
     <>
-      <StatusBar time="3:28" battery={63} />
+      <StatusBar time="3:28" />
       <main
         className="mascot-stage"
         style={{ background: 'linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%)' }}
@@ -298,9 +330,11 @@ export function TaskConfirmScreen({ task, soundEnabled, onBack, onYes, onNo }) {
     return () => stopSpeech();
   }, [task.id]);
 
+  const confirmProgress = Math.min(100, (task.progressPercent || 25) + 35);
+
   return (
     <>
-      <StatusBar showBrand time="3:26" battery={64} />
+      <StatusBar showBrand time="3:26" />
 
       <div className="feedback-top-bar">
         <button
@@ -314,6 +348,36 @@ export function TaskConfirmScreen({ task, soundEnabled, onBack, onYes, onNo }) {
         >
           <BackArrowIcon />
         </button>
+
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-valuenow={confirmProgress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Etapa de confirmação"
+        >
+          <div className="progress-fill" style={{ width: `${confirmProgress}%` }} />
+        </div>
+      </div>
+
+      <div className="task-status-banner task-status-banner--blue" aria-label="Tarefa para confirmar">
+        <div className="task-status-left">
+          <div className="task-status-thumb">
+            {task.image ? (
+              <img src={task.image} alt="" />
+            ) : (
+              <span style={{ fontSize: 22 }} aria-hidden="true">
+                {task.emoji || '⭐'}
+              </span>
+            )}
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <p className="task-status-name">{task.shortLabel}</p>
+            <p className="task-status-sub">Pronto para ganhar +{task.coins} 🪙</p>
+          </div>
+        </div>
+        <span className="task-status-pill">❓ Conferindo</span>
       </div>
 
       <main className="mascot-stage">
@@ -322,7 +386,7 @@ export function TaskConfirmScreen({ task, soundEnabled, onBack, onYes, onNo }) {
           <p>Conseguiu concluir a tarefa?</p>
           <p className="mascot-bubble-sub">+{task.coins} moedas 🪙</p>
         </div>
-        <MascotIllustration />
+        <MascotIllustration mood="curious" />
       </main>
 
       <div className="dual-footer-actions">
@@ -372,7 +436,7 @@ export function TaskIncompleteScreen({ soundEnabled, onBack, onContinue }) {
 
   return (
     <>
-      <StatusBar showBrand time="3:26" battery={64} />
+      <StatusBar showBrand time="3:26" />
 
       <div className="feedback-top-bar">
         <button
@@ -386,6 +450,32 @@ export function TaskIncompleteScreen({ soundEnabled, onBack, onContinue }) {
         >
           <BackArrowIcon />
         </button>
+
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-valuenow={50}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Incentivo"
+        >
+          <div className="progress-fill progress-fill--blue" style={{ width: '50%' }} />
+        </div>
+      </div>
+
+      <div className="task-status-banner task-status-banner--soft" aria-label="Status de incentivo">
+        <div className="task-status-left">
+          <div className="task-status-thumb">
+            <span style={{ fontSize: 22 }} aria-hidden="true">
+              🌱
+            </span>
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <p className="task-status-name">Tudo bem!</p>
+            <p className="task-status-sub">A tarefa volta amanhã na trilha</p>
+          </div>
+        </div>
+        <span className="task-status-pill">💛 Ânimo</span>
       </div>
 
       <main className="mascot-stage">
@@ -393,12 +483,12 @@ export function TaskIncompleteScreen({ soundEnabled, onBack, onContinue }) {
         <div className="mascot-bubble">
           <p>Você foi muito bem, tente novamente amanhã.</p>
         </div>
-        <MascotIllustration />
+        <MascotIllustration mood="encourage" />
       </main>
 
       <div className="screen-footer-actions">
         <TactileButton
-          variant="red"
+          variant="green"
           onClick={() => {
             stopSpeech();
             playClickSound(soundEnabled);
@@ -433,13 +523,13 @@ export function RewardScreen({
 
   return (
     <>
-      <StatusBar time="3:27" battery={63} />
+      <StatusBar time="3:27" />
 
       <main className="screen-scroll" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="reward-hero">
           <div className="reward-celebration-badge">
             <div className="reward-glow" aria-hidden="true" />
-            <MascotIllustration className="mascot-figure" />
+            <MascotIllustration mood="celebrate" className="mascot-figure" />
           </div>
 
           <h1 className="reward-title">Parabéns!</h1>

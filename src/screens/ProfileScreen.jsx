@@ -30,7 +30,7 @@ export function ProfileScreen({
 
   return (
     <>
-      <StatusBar time="3:52" battery={57} />
+      <StatusBar time="3:52" />
 
       <div
         style={{

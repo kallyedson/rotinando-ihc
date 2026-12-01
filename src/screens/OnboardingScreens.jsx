@@ -30,7 +30,7 @@ function BackArrowIcon() {
 export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
   return (
     <>
-      <StatusBar time="3:24" battery={65} />
+      <StatusBar time="3:24" />
       <main className="mascot-stage" style={{ justifyContent: 'space-between', paddingBlock: 28 }}>
         <div style={{ textAlign: 'center', marginTop: 10 }}>
           <p
@@ -38,7 +38,7 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
               margin: '0 0 6px',
               fontSize: 42,
               fontWeight: 900,
-              color: 'var(--red-face)',
+              color: 'var(--green-depth)',
               letterSpacing: '-0.03em',
             }}
           >
@@ -49,11 +49,11 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
           </h1>
         </div>
 
-        <MascotIllustration />
+        <MascotIllustration mood="welcome" />
 
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <TactileButton
-            variant="red-white"
+            variant="green"
             onClick={() => {
               playClickSound(soundEnabled);
               onStartSetup();
@@ -83,7 +83,7 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
 export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
   return (
     <>
-      <StatusBar time="3:25" battery={65} />
+      <StatusBar time="3:25" />
       <div className="feedback-top-bar">
         <button type="button" className="back-arrow-btn" onClick={onBack} aria-label="Voltar">
           <BackArrowIcon />
@@ -95,12 +95,12 @@ export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
         <div className="mascot-bubble">
           <p>Vamos montar sua rotina em 3 passos!</p>
         </div>
-        <MascotIllustration />
+        <MascotIllustration mood="welcome" />
       </main>
 
       <div className="screen-footer-actions">
         <TactileButton
-          variant="red-white"
+          variant="green"
           onClick={() => {
             playClickSound(soundEnabled);
             speakPortuguese('Vamos montar sua rotina!', soundEnabled);
@@ -152,7 +152,7 @@ export function OnboardingWizardScreen({
 
   return (
     <>
-      <StatusBar showBrand time="3:25" battery={65} />
+      <StatusBar showBrand time="3:25" />
 
       <div className="exercise-header">
         <button
@@ -330,7 +330,7 @@ export function OnboardingWizardScreen({
           </div>
           <div style={{ flex: 1 }}>
             <TactileButton
-              variant="red-white"
+              variant="green"
               onClick={() => {
                 playClickSound(soundEnabled);
                 setStep((s) => s + 1);

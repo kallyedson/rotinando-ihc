@@ -32,7 +32,7 @@ export function QuestsScreen({
 
   return (
     <>
-      <StatusBar time="3:52" battery={57} />
+      <StatusBar time="3:52" />
 
       <div className="underline-tablist" role="tablist" aria-label="Missões e medalhas">
         <button
@@ -71,7 +71,7 @@ export function QuestsScreen({
                 <h1>Missões</h1>
                 <p>Ganhe baús e moedas!</p>
               </div>
-              <MascotIllustration className="" width={96} height={90} alt="" />
+              <MascotIllustration mood="welcome" className="" width={96} height={90} alt="" />
             </div>
 
             <div>

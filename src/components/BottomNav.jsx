@@ -1,5 +1,23 @@
 import React from 'react';
 
+/**
+ * Flat geometric Profile icon crafted to match the exact visual language,
+ * proportions, and warm yellow/orange/blue palette of Home, Quests, and Bell.
+ */
+function ConsistentProfileIcon() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="10" fill="#1CB0F6" />
+      <circle cx="16" cy="12" r="5" fill="#FFC800" />
+      <path
+        d="M7.5 25.5C8.5 21 11.8 18.8 16 18.8C20.2 18.8 23.5 21 24.5 25.5"
+        fill="#FFE365"
+      />
+      <circle cx="16" cy="12" r="2.2" fill="#FFE365" opacity="0.5" />
+    </svg>
+  );
+}
+
 const NAV_ITEMS = [
   {
     id: 'home',
@@ -18,9 +36,7 @@ const NAV_ITEMS = [
   {
     id: 'profile',
     label: 'Perfil e Avatar',
-    icon: './assets/figma/nav-profile.svg',
-    width: 34,
-    height: 29,
+    customIcon: true,
   },
   {
     id: 'feed',
@@ -32,7 +48,7 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Unified 4-tab bottom navigation modeled directly after Figma Início (3:7).
+ * Unified 4-tab bottom navigation with consistent icon style across all 4 tabs (Heuristic 04).
  */
 export function BottomNav({ activeTab, onNavigate, unreadFeedCount = 0, claimableQuestsCount = 0 }) {
   return (
@@ -56,12 +72,16 @@ export function BottomNav({ activeTab, onNavigate, unreadFeedCount = 0, claimabl
                 aria-label={item.label}
                 onClick={() => onNavigate(item.id)}
               >
-                <img
-                  src={item.icon}
-                  alt=""
-                  width={item.width}
-                  height={item.height}
-                />
+                {item.customIcon ? (
+                  <ConsistentProfileIcon />
+                ) : (
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width={item.width}
+                    height={item.height}
+                  />
+                )}
                 {badge > 0 && (
                   <span className="nav-badge-dot" aria-label={`${badge} novidades`}>
                     {badge}

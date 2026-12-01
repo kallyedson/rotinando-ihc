@@ -48,7 +48,7 @@ export function HomePathScreen({
 
   return (
     <>
-      <StatusBar time="3:52" battery={57} />
+      <StatusBar time="3:52" />
 
       <div className="course-stats">
         <button
@@ -180,18 +180,15 @@ export function HomePathScreen({
                       (firstActiveNode && firstActiveNode.id === node.id));
                   const isUnlocked = !isUnitLocked && (tried || isActive);
 
+                  const accentTone = unit.theme === 'teal' ? 'teal' : 'green';
                   const btnTone = done
                     ? unit.theme === 'teal'
                       ? 'teal'
                       : 'gold'
                     : isActive || isInProgress
-                    ? unit.theme === 'teal'
-                      ? 'teal'
-                      : 'red'
+                    ? accentTone
                     : isUnlocked
-                    ? unit.theme === 'teal'
-                      ? 'teal'
-                      : 'red'
+                    ? accentTone
                     : 'locked';
 
                   const calloutLabel = isInProgress
@@ -209,11 +206,7 @@ export function HomePathScreen({
                       style={{ transform: `translateX(${node.offset}px)` }}
                     >
                       {calloutLabel && (
-                        <div
-                          className={`start-callout ${
-                            unit.theme === 'teal' ? 'start-callout--teal' : 'start-callout--red'
-                          }`}
-                        >
+                        <div className={`start-callout start-callout--${accentTone}`}>
                           {calloutLabel}
                         </div>
                       )}
@@ -221,7 +214,7 @@ export function HomePathScreen({
                       <div className={isActive ? 'node-ring-wrap' : ''}>
                         {isActive && (
                           <div
-                            className="node-progress-ring node-progress-ring--active-red"
+                            className={`node-progress-ring node-progress-ring--active-${accentTone}`}
                             aria-hidden="true"
                           />
                         )}
@@ -297,7 +290,7 @@ export function HomePathScreen({
                   </li>
                 ))}
             </ul>
-            <TactileButton variant="red-white" onClick={() => setGuideUnit(null)}>
+            <TactileButton variant="green" onClick={() => setGuideUnit(null)}>
               ENTENDI!
             </TactileButton>
           </div>

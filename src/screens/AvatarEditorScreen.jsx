@@ -110,7 +110,7 @@ export function AvatarEditorScreen({ initialAvatar, soundEnabled, onCancel, onSa
 
   return (
     <>
-      <StatusBar time="3:52" battery={58} />
+      <StatusBar time="3:52" />
 
       <div className="avatar-editor-header">
         <button

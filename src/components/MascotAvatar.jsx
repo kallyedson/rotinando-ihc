@@ -2,23 +2,312 @@ import React from 'react';
 import { AVATAR_CONFIG_OPTIONS, DEFAULT_AVATAR } from '../data/gameData';
 
 /**
- * Official Rotinando mascot cutout from Figma (boy with paper boat hat & red cape).
+ * Expressive Rotinando boy mascot modeled after the Figma character
+ * (paper boat hat, curly brown hair, yellow shirt, red tied cape).
+ * Supports distinct moods so each screen communicates clear emotional feedback (Heuristic 01):
+ * - "welcome": friendly waving greeting
+ * - "go": energetic pointing/encouraging to go perform the real-world routine
+ * - "curious": curious thinking face + "?" badge when asking if the task was completed
+ * - "encourage": gentle comforting smile + star/heart badge when trying again tomorrow
+ * - "celebrate": cheering raised arms + starry eyes + confetti on Recompensa
  */
 export function MascotIllustration({
+  mood = 'welcome',
   className = 'mascot-figure',
-  width = 260,
-  height = 245,
+  width = 250,
+  height = 235,
   alt = 'Mascote do Rotinando com chapéu de barquinho de papel e capa vermelha',
 }) {
   return (
-    <img
-      src="./assets/figma/mascot-cutout.png"
-      alt={alt}
-      className={className}
+    <svg
       width={width}
       height={height}
-      style={{ objectFit: 'contain', flexShrink: 0 }}
-    />
+      viewBox="0 0 260 250"
+      role="img"
+      aria-label={alt}
+      className={className}
+      style={{ objectFit: 'contain', flexShrink: 0, overflow: 'visible' }}
+    >
+      {/* Contextual Mood Badges / Sparkles */}
+      {mood === 'go' && (
+        <g>
+          <circle cx="218" cy="58" r="22" fill="#E6F9D6" stroke="#58CC02" strokeWidth="3" />
+          <text x="218" y="66" textAnchor="middle" fontSize="22">⏰</text>
+          <path d="M36 92l5-10 5 10 10 5-10 5-5 10-5-10-10-5z" fill="#FFC800" />
+        </g>
+      )}
+
+      {mood === 'curious' && (
+        <g>
+          <circle cx="216" cy="58" r="22" fill="#DDF4FF" stroke="#1CB0F6" strokeWidth="3" />
+          <text
+            x="216"
+            y="68"
+            textAnchor="middle"
+            fontFamily="Nunito, sans-serif"
+            fontWeight="900"
+            fontSize="28"
+            fill="#1899D6"
+          >
+            ?
+          </text>
+        </g>
+      )}
+
+      {mood === 'encourage' && (
+        <g>
+          <circle cx="216" cy="60" r="22" fill="#FFF6D1" stroke="#FFC800" strokeWidth="3" />
+          <text x="216" y="68" textAnchor="middle" fontSize="22">⭐</text>
+        </g>
+      )}
+
+      {mood === 'celebrate' && (
+        <g>
+          <path d="M34 56l5-10 5 10 10 5-10 5-5 10-5-10-10-5z" fill="#FFC800" />
+          <path d="M222 50l4-8 4 8 8 4-8 4-4 8-4-8-8-4z" fill="#58CC02" />
+          <circle cx="48" cy="112" r="5" fill="#1CB0F6" />
+          <circle cx="214" cy="108" r="6" fill="#FF9600" />
+          <circle cx="130" cy="16" r="5" fill="#CE82FF" />
+        </g>
+      )}
+
+      {/* Back Cape */}
+      <path
+        d="M72 178c-10 20-18 44-22 66h160c-4-22-12-46-22-66z"
+        fill="#D92D2D"
+        stroke="#5D2D12"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+
+      {/* Arms by Mood */}
+      {mood === 'celebrate' ? (
+        <g>
+          <path
+            d="M84 190L46 142c-6-7 3-17 12-11l36 42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M176 190l38-48c6-7-3-17-12-11l-36 42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ) : mood === 'go' ? (
+        <g>
+          <path
+            d="M82 194l-14 48h20l10-42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M176 190l36-26c8-5 15 6 7 13l-34 30"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ) : mood === 'curious' ? (
+        <g>
+          <path
+            d="M82 194l-12 48h18l10-42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          {/* Hand touching chin thoughtfully */}
+          <path
+            d="M172 196l10-32c2-7-9-11-14-5l-18 24"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ) : (
+        <g>
+          <path
+            d="M82 194l-14 48h20l10-42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M178 194l14 48h-20l-10-42"
+            fill="#FF8E8E"
+            stroke="#5D2D12"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+
+      {/* Yellow Shirt */}
+      <path
+        d="M86 184c12-10 76-10 88 0l12 60H74l12-60z"
+        fill="#FFD43B"
+        stroke="#5D2D12"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+
+      {/* Red Cape Collar & Bow Knot */}
+      <path
+        d="M90 176c20 14 60 14 80 0 8 4 14 12 16 20-20-6-38-12-56-10-18-2-36 4-56 10 2-8 8-16 16-20z"
+        fill="#F03E3E"
+        stroke="#5D2D12"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M126 186l-18 14 12 10 10-14 10 14 12-10-18-14z"
+        fill="#F03E3E"
+        stroke="#5D2D12"
+        strokeWidth="2.8"
+        strokeLinejoin="round"
+      />
+      <circle cx="130" cy="186" r="7" fill="#F03E3E" stroke="#5D2D12" strokeWidth="2.8" />
+
+      {/* Neck & Left/Right Ears */}
+      <rect x="115" y="162" width="30" height="20" rx="8" fill="#EB7373" stroke="#5D2D12" strokeWidth="3" />
+      <circle cx="182" cy="144" r="14" fill="#FF8E8E" stroke="#5D2D12" strokeWidth="3" />
+      <path d="M178 144c3-4 8-3 8 2" stroke="#5D2D12" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+
+      {/* Head Base (with slight tilt when curious!) */}
+      <g transform={mood === 'curious' ? 'rotate(4 130 120)' : mood === 'celebrate' ? 'rotate(-3 130 120)' : undefined}>
+        {/* Back curly hair */}
+        <path
+          d="M66 112c-16-14-14-36 4-40-10-18 8-36 28-28 18-14 58-6 74 16 18 10 22 36 8 52 10 10 4 22-8 20l-92-12c-8-2-12-6-14-8z"
+          fill="#6E3412"
+        />
+
+        {/* Face */}
+        <ellipse
+          cx="126"
+          cy="128"
+          rx="54"
+          ry="45"
+          fill="#FF8E8E"
+          stroke="#5D2D12"
+          strokeWidth="3"
+        />
+
+        {/* Blush Cheeks */}
+        <ellipse cx="92" cy="139" rx="9" ry="5.5" fill="#FA5252" opacity="0.28" />
+        <ellipse cx="158" cy="139" rx="9" ry="5.5" fill="#FA5252" opacity="0.28" />
+
+        {/* Front Hair Bangs */}
+        <path
+          d="M72 114c4-28 32-44 64-42 28 2 48 20 48 44-10-10-20-12-26-4-8-14-24-16-34-6-10-12-28-10-34 2-6-6-12-4-18 6z"
+          fill="#6E3412"
+        />
+
+        {/* Eyes + Eyebrows + Mouth per Mood */}
+        {mood === 'celebrate' && (
+          <g>
+            {/* Happy raised brows */}
+            <path d="M95 103c5-5 12-5 17-1" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M138 103c5-5 12-5 17-1" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            {/* Joyful arc eyes */}
+            <path d="M96 122c5-9 15-9 20 0" stroke="#5D2D12" strokeWidth="4.2" strokeLinecap="round" fill="none" />
+            <path d="M136 122c5-9 15-9 20 0" stroke="#5D2D12" strokeWidth="4.2" strokeLinecap="round" fill="none" />
+            {/* Big cheering smile */}
+            <path d="M108 138c6 18 32 18 38 0z" fill="#ffffff" stroke="#5D2D12" strokeWidth="3" strokeLinejoin="round" />
+          </g>
+        )}
+
+        {mood === 'curious' && (
+          <g>
+            {/* One raised brow, one focused */}
+            <path d="M94 106c5-2 11-2 16 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M137 97c5-6 13-6 18-1" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            {/* Big curious eyes looking straight/slightly right */}
+            <ellipse cx="104" cy="122" rx="8.5" ry="10" fill="#5D2D12" />
+            <ellipse cx="146" cy="122" rx="8.5" ry="10" fill="#5D2D12" />
+            <circle cx="107" cy="118" r="3" fill="#ffffff" />
+            <circle cx="149" cy="118" r="3" fill="#ffffff" />
+            {/* Small inquisitive smile */}
+            <path d="M118 144c6 4 14 2 18-3" stroke="#5D2D12" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          </g>
+        )}
+
+        {mood === 'encourage' && (
+          <g>
+            {/* Soft gentle angled brows */}
+            <path d="M94 106c5-4 12-4 16 1" stroke="#5D2D12" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+            <path d="M138 107c4-5 11-5 16-1" stroke="#5D2D12" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+            {/* Gentle warm eyes */}
+            <ellipse cx="104" cy="122" rx="8" ry="9" fill="#5D2D12" />
+            <ellipse cx="144" cy="122" rx="8" ry="9" fill="#5D2D12" />
+            <circle cx="101" cy="119" r="3" fill="#ffffff" />
+            <circle cx="141" cy="119" r="3" fill="#ffffff" />
+            {/* Warm reassuring closed-mouth smile */}
+            <path d="M112 141c8 8 22 8 28 0" stroke="#5D2D12" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          </g>
+        )}
+
+        {mood === 'go' && (
+          <g>
+            <path d="M93 102c5-5 13-5 17 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M137 104c5-4 12-4 17 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            {/* One happy wink + bright eye */}
+            <ellipse cx="103" cy="122" rx="8" ry="9.5" fill="#5D2D12" />
+            <circle cx="100" cy="119" r="3" fill="#ffffff" />
+            <path d="M136 122c5-6 14-6 19 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M112 138c6 14 26 14 32 0z" fill="#ffffff" stroke="#5D2D12" strokeWidth="2.8" strokeLinejoin="round" />
+          </g>
+        )}
+
+        {mood === 'welcome' && (
+          <g>
+            <path d="M94 104c4-4 11-4 15 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M137 104c4-4 11-4 15 0" stroke="#5D2D12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <ellipse cx="103" cy="121" rx="8" ry="9.5" fill="#5D2D12" />
+            <ellipse cx="143" cy="121" rx="8" ry="9.5" fill="#5D2D12" />
+            <circle cx="100" cy="118" r="2.8" fill="#ffffff" />
+            <circle cx="140" cy="118" r="2.8" fill="#ffffff" />
+            <path d="M112 139c5 11 22 11 26 0z" fill="#ffffff" stroke="#5D2D12" strokeWidth="2.5" strokeLinejoin="round" />
+          </g>
+        )}
+
+        {/* Cute Button Nose */}
+        <path d="M122 128c-3 2-3 6 2 6" stroke="#5D2D12" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+
+        {/* Iconic Paper Boat Hat (tilted slightly right, just like Figma!) */}
+        <g transform="rotate(14 142 58)">
+          <path
+            d="M92 70L142 22l44 48-22 14h-52z"
+            fill="#FFF3EA"
+            stroke="#5D2D12"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path d="M142 22l-8 46" stroke="#5D2D12" strokeWidth="2.5" strokeLinecap="round" />
+          <path
+            d="M84 64l58 18 54-16-10 22-44 10-48-12z"
+            fill="#FCE8DA"
+            stroke="#5D2D12"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path d="M142 82l-18-16M142 82l16-16" stroke="#5D2D12" strokeWidth="2.4" strokeLinecap="round" />
+        </g>
+      </g>
+    </svg>
   );
 }
 
@@ -41,7 +330,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
       aria-label="Avatar personalizado da criança"
       style={{ display: 'block', borderRadius: showBackground ? '24px' : '0' }}
     >
-      {/* Background Layer */}
       {showBackground && (
         <g>
           <rect x="0" y="0" width="220" height="220" rx="28" fill={avatar.bgColor} />
@@ -60,7 +348,7 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
               <path d="M36 42l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" />
               <path d="M180 48l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
               <circle cx="48" cy="146" r="5" fill="#1CB0F6" />
-              <circle cx="178" cy="148" r="6" fill="#FF383C" />
+              <circle cx="178" cy="148" r="6" fill="#58CC02" />
             </g>
           )}
           {avatar.bgPattern === 'dots' && (
@@ -89,7 +377,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         </g>
       )}
 
-      {/* Back Hair Layer (for long hair) */}
       {avatar.hairStyle === 'long' && (
         <path
           d="M52 104c0-38 26-66 58-66s58 28 58 66v62c0 10-10 16-22 14H74c-12 2-22-4-22-14v-62z"
@@ -103,7 +390,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         </g>
       )}
 
-      {/* Body & Outfit */}
       <g>
         {avatar.body === 'hero' && (
           <path d="M52 158c8-18 28-24 58-24s50 6 58 24l14 58H38l14-58z" fill="#FF383C" />
@@ -115,7 +401,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-        {/* Outfit details */}
         {avatar.body === 'hero' && (
           <g>
             <path d="M84 142c12 12 40 12 52 0l-14 16H98l-14-16z" fill="#FF383C" stroke="#4A2714" strokeWidth="2.5" />
@@ -159,19 +444,15 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         )}
       </g>
 
-      {/* Neck & Ears */}
       <rect x="97" y="130" width="26" height="22" rx="10" fill={avatar.skinTone} stroke="#4A2714" strokeWidth="3" />
       <circle cx="62" cy="108" r="12" fill={avatar.skinTone} stroke="#4A2714" strokeWidth="3" />
       <circle cx="158" cy="108" r="12" fill={avatar.skinTone} stroke="#4A2714" strokeWidth="3" />
 
-      {/* Face */}
       <ellipse cx="110" cy="103" rx="48" ry="44" fill={avatar.skinTone} stroke="#4A2714" strokeWidth="3.5" />
 
-      {/* Cheeks */}
       <ellipse cx="80" cy="115" rx="8" ry="4.5" fill="#FF6B6B" opacity="0.28" />
       <ellipse cx="140" cy="115" rx="8" ry="4.5" fill="#FF6B6B" opacity="0.28" />
 
-      {/* Eyes & Expression */}
       {avatar.expression === 'relaxed' ? (
         <g stroke="#4A2714" strokeWidth="3.5" strokeLinecap="round" fill="none">
           <path d="M82 100c5-5 13-5 18 0" />
@@ -197,14 +478,11 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         </g>
       )}
 
-      {/* Eyebrows */}
       <path d="M81 84c4-3 11-3 16 0" stroke={avatar.hairColor} strokeWidth="3.5" strokeLinecap="round" fill="none" />
       <path d="M123 84c5-3 12-3 16 0" stroke={avatar.hairColor} strokeWidth="3.5" strokeLinecap="round" fill="none" />
 
-      {/* Nose */}
       <path d="M108 107c-3 2-3 6 1 6" stroke="#4A2714" strokeWidth="2.5" strokeLinecap="round" fill="none" />
 
-      {/* Mouth */}
       {avatar.expression === 'grin' ? (
         <path d="M96 118c4 13 24 13 28 0z" fill="#ffffff" stroke="#4A2714" strokeWidth="3" strokeLinejoin="round" />
       ) : avatar.expression === 'surprised' ? (
@@ -213,7 +491,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         <path d="M98 119c4 7 20 7 24 0" stroke="#4A2714" strokeWidth="3.2" strokeLinecap="round" fill="none" />
       )}
 
-      {/* Front Hair Styles */}
       {avatar.hairStyle === 'curly' && (
         <path
           d="M58 95c-10-16-2-36 14-38-4-16 14-30 30-20 12-12 36-8 44 8 18-2 28 18 16 34 6 12-2 20-12 16-6-14-18-20-32-16-12 4-24 2-30-6-12 12-22 18-30 22z"
@@ -239,7 +516,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         />
       )}
 
-      {/* Glasses */}
       {avatar.glassesStyle === 'round' && (
         <g fill="rgba(255,255,255,0.22)" stroke={avatar.glassesColor} strokeWidth="3.5">
           <circle cx="91" cy="99" r="14" />
@@ -275,7 +551,6 @@ export function AvatarRenderer({ config = DEFAULT_AVATAR, size = 190, showBackgr
         </g>
       )}
 
-      {/* Headwear */}
       {avatar.headwearStyle === 'paperboat' && (
         <g transform="translate(0, -6)">
           <path

@@ -122,7 +122,7 @@ body {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 19px;
-  color: var(--red-face);
+  color: var(--green-depth);
   letter-spacing: -0.02em;
 }
 
@@ -149,7 +149,7 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 72%;
+  width: 67%;
   background: #000000;
   border-radius: 4px;
 }
@@ -320,7 +320,7 @@ body {
 }
 
 .stat-chip--brand {
-  color: var(--red-face);
+  color: var(--green-depth);
   font-weight: 900;
   font-size: 19px;
   padding-inline-start: 0;
@@ -358,6 +358,11 @@ body {
   box-shadow: 0 4px 0 var(--red-banner-depth);
 }
 
+.unit-banner--green {
+  background: #3e9900;
+  box-shadow: 0 4px 0 #2d7300;
+}
+
 .unit-banner--teal {
   background: var(--teal-face);
   box-shadow: 0 4px 0 var(--teal-depth);
@@ -378,6 +383,10 @@ body {
 
 .unit-banner--red .unit-banner-code {
   color: var(--red-ink);
+}
+
+.unit-banner--green .unit-banner-code {
+  color: #e4ffd1;
 }
 
 .unit-banner--teal .unit-banner-code {
@@ -406,6 +415,10 @@ body {
 
 .unit-banner--red .unit-banner-guide-btn {
   border-inline-start-color: var(--red-divider);
+}
+
+.unit-banner--green .unit-banner-guide-btn {
+  border-inline-start-color: #327e00;
 }
 
 .unit-banner-guide-btn:hover {
@@ -447,6 +460,10 @@ body {
 
 .start-callout--red {
   color: var(--red-face);
+}
+
+.start-callout--green {
+  color: var(--green-depth);
 }
 
 .start-callout--teal {
@@ -506,6 +523,13 @@ body {
   mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
 }
 
+.node-progress-ring--active-green {
+  border-color: #e5e5e5;
+  background: conic-gradient(var(--green-face) 0deg 140deg, transparent 140deg 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+}
+
 .path-circle-btn {
   position: relative;
   width: 74px;
@@ -539,6 +563,11 @@ body {
   box-shadow: 0 8px 0 var(--red-depth), 0 11px 6px rgba(0, 0, 0, 0.16);
 }
 
+.path-circle-btn--green .path-circle-face {
+  background: var(--green-face);
+  box-shadow: 0 8px 0 var(--green-depth), 0 11px 6px rgba(0, 0, 0, 0.16);
+}
+
 .path-circle-btn--teal .path-circle-face {
   background: var(--teal-face);
   box-shadow: 0 8px 0 var(--teal-depth), 0 11px 6px rgba(0, 0, 0, 0.16);
@@ -570,8 +599,8 @@ body {
 }
 
 .path-node-caption.is-active {
-  color: var(--red-ink);
-  background: var(--red-soft);
+  color: var(--green-ink);
+  background: var(--green-soft);
 }
 
 .path-node-caption.is-done {
@@ -714,7 +743,7 @@ body {
 
 .progress-fill {
   height: 100%;
-  background: var(--red-face);
+  background: var(--green-face);
   border-radius: 999px;
   position: relative;
   transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -744,8 +773,8 @@ body {
 
 .task-prompt-title {
   margin: 0 0 22px;
-  font-size: 28px;
-  line-height: 1.2;
+  font-size: 32px;
+  line-height: 1.15;
   font-weight: 900;
   color: var(--text-primary);
 }
@@ -846,10 +875,10 @@ body {
 
 /* Mascot Feedback Screens (matches Figma 45:23, 45:286, 51:7) */
 .feedback-top-bar {
-  padding: 12px 14px 4px;
+  padding: 12px 17px 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
 }
 
 .back-arrow-btn {
@@ -863,10 +892,97 @@ body {
   justify-content: center;
   cursor: pointer;
   color: var(--text-primary);
+  flex-shrink: 0;
 }
 
 .back-arrow-btn:hover {
   background: var(--bg-muted);
+}
+
+.task-status-banner {
+  margin: 4px 17px 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--border-light);
+  background: #f8fcf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-status-banner--blue {
+  background: #f3faff;
+  border-color: #d4efff;
+}
+
+.task-status-banner--soft {
+  background: #fff9ec;
+  border-color: #ffe9b8;
+}
+
+.task-status-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.task-status-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.task-status-thumb img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.task-status-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-status-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.task-status-pill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+
+.task-status-banner--blue .task-status-pill {
+  background: #dff3ff;
+  color: #0b5d8f;
+}
+
+.task-status-banner--soft .task-status-pill {
+  background: #fff0c2;
+  color: #8a5a00;
 }
 
 .mascot-stage {
@@ -876,7 +992,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 8px 26px;
-  gap: 18px;
+  gap: 14px;
 }
 
 .mascot-bubble {
@@ -1598,9 +1714,9 @@ dialog.rotinando-dialog::backdrop {
 }
 
 .ihc-jump-btn.is-active {
-  border-color: var(--red-face);
-  background: var(--red-soft);
-  color: var(--red-ink);
+  border-color: var(--green-face);
+  background: var(--green-soft);
+  color: var(--green-ink);
 }
 
 .mobile-inspector-toggle {

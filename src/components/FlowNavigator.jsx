@@ -22,7 +22,7 @@ export function FlowNavigator({
             style={{
               fontSize: 20,
               fontWeight: 900,
-              color: 'var(--red-face)',
+              color: 'var(--green-depth)',
               letterSpacing: '-0.02em',
             }}
           >

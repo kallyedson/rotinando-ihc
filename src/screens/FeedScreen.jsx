@@ -27,7 +27,7 @@ export function FeedScreen({
 
   return (
     <>
-      <StatusBar time="3:52" battery={57} />
+      <StatusBar time="3:52" />
 
       <div
         style={{
@@ -86,7 +86,7 @@ export function FeedScreen({
             </div>
 
             <div className="streak-card-body">
-              <TactileButton variant="red-white" onClick={onGoToMission}>
+              <TactileButton variant="green" onClick={onGoToMission}>
                 FAZER TAREFA
               </TactileButton>
             </div>
