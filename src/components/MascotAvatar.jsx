@@ -2,22 +2,35 @@ import React from 'react';
 import { AVATAR_CONFIG_OPTIONS, DEFAULT_AVATAR } from '../data/gameData';
 
 /**
- * Expressive Rotinando boy mascot modeled after the Figma character
- * (paper boat hat, curly brown hair, yellow shirt, red tied cape).
- * Supports distinct moods so each screen communicates clear emotional feedback (Heuristic 01):
- * - "welcome": friendly waving greeting
- * - "go": energetic pointing/encouraging to go perform the real-world routine
- * - "curious": curious thinking face + "?" badge when asking if the task was completed
- * - "encourage": gentle comforting smile + star/heart badge when trying again tomorrow
- * - "celebrate": cheering raised arms + starry eyes + confetti on Recompensa
+ * Rotinando mascot:
+ * - Uses the original Figma PNG cutout (`mascot-cutout.png`) for "welcome" / "original" screens
+ *   so Boas-vindas and Intro match the original interface.
+ * - Uses expressive SVG variations for task-flow states (Heuristic 01):
+ *   - "go": energetic pointing/encouraging to go perform the real-world routine
+ *   - "curious": curious thinking face + "?" badge when asking if the task was completed
+ *   - "encourage": gentle comforting smile + star badge when trying again tomorrow
+ *   - "celebrate": cheering raised arms + joyful eyes + confetti on Recompensa
  */
 export function MascotIllustration({
-  mood = 'welcome',
+  mood = 'original',
   className = 'mascot-figure',
   width = 250,
   height = 235,
   alt = 'Mascote do Rotinando com chapéu de barquinho de papel e capa vermelha',
 }) {
+  if (!mood || mood === 'original' || mood === 'welcome') {
+    return (
+      <img
+        src="./assets/figma/mascot-cutout.png"
+        alt={alt}
+        className={className}
+        width={width}
+        height={height}
+        style={{ objectFit: 'contain', flexShrink: 0 }}
+      />
+    );
+  }
+
   return (
     <svg
       width={width}

@@ -25,41 +25,41 @@ function BackArrowIcon() {
 }
 
 /**
- * Welcome Splash (Short 3-word headline + large buttons)
+ * Welcome Splash ("tela-integracao-inicial" in Figma)
  */
 export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
   return (
     <>
       <StatusBar time="3:24" />
       <main className="mascot-stage" style={{ justifyContent: 'space-between', paddingBlock: 28 }}>
-        <div style={{ textAlign: 'center', marginTop: 10 }}>
+        <div style={{ textAlign: 'center', marginTop: 12 }}>
           <p
             style={{
-              margin: '0 0 6px',
-              fontSize: 42,
+              margin: '0 0 8px',
+              fontSize: 38,
               fontWeight: 900,
-              color: 'var(--green-depth)',
+              color: 'var(--red-face)',
               letterSpacing: '-0.03em',
             }}
           >
             rotinando
           </p>
-          <h1 style={{ margin: 0, fontSize: 25, fontWeight: 900, color: 'var(--text-primary)' }}>
-            Sua rotina divertida!
+          <h1 style={{ margin: 0, fontSize: 21, fontWeight: 800, color: 'var(--text-primary)' }}>
+            Transforme a rotina do dia em missões divertidas!
           </h1>
         </div>
 
-        <MascotIllustration mood="welcome" />
+        <MascotIllustration mood="original" />
 
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <TactileButton
-            variant="green"
+            variant="red-white"
             onClick={() => {
               playClickSound(soundEnabled);
               onStartSetup();
             }}
           >
-            COMEÇAR
+            COMEÇAR AGORA
           </TactileButton>
           <TactileButton
             variant="outline"
@@ -68,7 +68,7 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
               onSkipToHome();
             }}
           >
-            JÁ USO O APP
+            JÁ TENHO UMA ROTINA
           </TactileButton>
         </div>
       </main>
@@ -78,7 +78,7 @@ export function WelcomeScreen({ soundEnabled, onStartSetup, onSkipToHome }) {
 }
 
 /**
- * Onboarding Intro (Short bubble + Mascot)
+ * Onboarding Intro (Directly faithful to mascot-sheet.png in Figma CONFIGURAÇÕES INICIAIS)
  */
 export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
   return (
@@ -91,11 +91,13 @@ export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
       </div>
 
       <main className="mascot-stage">
-        <h1 className="visually-hidden">Introdução</h1>
+        <h1 className="visually-hidden">Introdução às configurações iniciais</h1>
         <div className="mascot-bubble">
-          <p>Vamos montar sua rotina em 3 passos!</p>
+          <p>
+            Apenas <strong>algumas perguntas rápidas</strong> antes de começarmos a sua primeira rotina!
+          </p>
         </div>
-        <MascotIllustration mood="welcome" />
+        <MascotIllustration mood="original" />
       </main>
 
       <div className="screen-footer-actions">
@@ -103,7 +105,7 @@ export function OnboardingIntroScreen({ soundEnabled, onBack, onContinue }) {
           variant="green"
           onClick={() => {
             playClickSound(soundEnabled);
-            speakPortuguese('Vamos montar sua rotina!', soundEnabled);
+            speakPortuguese('Vamos configurar a sua primeira rotina!', soundEnabled);
             onContinue();
           }}
         >
