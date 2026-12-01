@@ -1,0 +1,83 @@
+:root {
+  /* Brand & Primary Red (Rotinando signature from Missão Diária) */
+  --red-face: #ff383c;
+  --red-depth: #c83336;
+  --red-ink: #791b1d;
+  --red-banner: #ec221f;
+  --red-banner-depth: #7e3435;
+  --red-divider: #ff464a;
+  --red-highlight: #ff696c;
+  --red-soft: #ffe5e6;
+
+  /* Secondary Blue (Audio button & Recompensa CTA & active tab pill) */
+  --blue-face: #1cb0f6;
+  --blue-depth: #1899d6;
+  --blue-ink: #003a57;
+  --blue-pill-bg: #ddf4ff;
+  --blue-pill-border: #84d8ff;
+
+  /* Success Green (SIM button & Accuracy card) */
+  --green-face: #58cc02;
+  --green-depth: #46a302;
+  --green-ink: #204900;
+  --green-value: #3f8100;
+  --green-soft: #e6f9d6;
+
+  /* Retry Cyan (NÃO button) */
+  --cyan-face: #00c0e8;
+  --cyan-depth: #046b81;
+  --cyan-ink: #001b21;
+
+  /* Gold / Coins */
+  --gold-face: #ffc800;
+  --gold-depth: #d69500;
+  --gold-bright: #ffb300;
+  --gold-title: #a87900;
+  --gold-value: #9b6a00;
+  --gold-ink: #674700;
+  --gold-soft: #fff6d1;
+
+  /* Streak Orange */
+  --orange-face: #ff9600;
+  --orange-depth: #d87a00;
+  --orange-soft: #fff1dc;
+
+  /* Teal (Unit 2 theme inspired by Figma Unit 3) */
+  --teal-face: #00b5a5;
+  --teal-depth: #008277;
+  --teal-ink: #00423c;
+
+  /* Purple (Avatar & Achievements) */
+  --purple-face: #ce82ff;
+  --purple-depth: #a555db;
+  --purple-ink: #4d1970;
+
+  /* Surfaces & Neutrals */
+  --bg-page: #f3f5f8;
+  --bg-device: #ffffff;
+  --bg-card: #fefefe;
+  --bg-muted: #f7f7f7;
+  --border-light: #e5e5e5;
+  --border-card: #e3e3e3;
+  --locked-face: #e5e5e5;
+  --locked-depth: #b7b7b7;
+  --icon-muted: #afafaf;
+  --text-primary: #4b4b4b;
+  --text-secondary: #777777;
+  --text-strong: #1f1f1f;
+
+  /* Typography */
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-system: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-button: 14px;
+  --radius-banner: 13px;
+  --radius-card: 20px;
+  --radius-audio: 33px;
+  --radius-organic: 45px 25px 35px 36px;
+
+  /* Phone Dimensions */
+  --phone-width: 393px;
+  --phone-height: 851px;
+}
